@@ -124,7 +124,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework_simplejwt.tokens import RefreshToken
-from .serializers import LoginSerializer, UserSerializer,AddStudentSerializer,StudentProfileSerializer,AttendanceSerializer
+from .serializers import LoginSerializer, UserSerializer,AddStudentSerializer,StudentProfileSerializer,AttendanceSerializer,AdminProfileSerializer,StudentFullProfileSerializer,UpdateProfileSerializer,ChangePasswordSerializer
 from django.core.mail import send_mail
 from .models import OTP
 from django.contrib.auth.models import User
@@ -144,6 +144,7 @@ from .models import Attendance
 from math import radians, sin, cos, sqrt, atan2
 from rest_framework.response import Response
 from rest_framework import permissions
+
 
 class LoginView(APIView):
     permission_classes = [AllowAny]
@@ -928,27 +929,74 @@ class AttendanceList(ListAPIView):
 
         # If student → show only their own attendance
         return Attendance.objects.filter(email=user.email).order_by("-date", "-clock_in")
-        
-# class AttendanceList(ListAPIView):
-#     queryset = Attendance.objects.all().order_by("-date", "-clock_in")
-#     serializer_class = AttendanceSerializer
-#     permission_classes = [IsAuthenticated]  # or AllowAny if public
+    
 
-# class AdminAttendanceList(ListAPIView):
-#     serializer_class = AttendanceSerializer
-#     permission_classes = [IsAuthenticated]
-
-#     def get_queryset(self):
-#         user = self.request.user
-#         if user.is_superuser or user.is_staff:
-#             return Attendance.objects.all().order_by("-date", "-clock_in")
-#         return Attendance.objects.none()  # Students cannot access this
+# backend/Admin/views.py
 
 
-# class StudentAttendanceList(ListAPIView):
-#     serializer_class = AttendanceSerializer
-#     permission_classes = [IsAuthenticated]
 
-#     def get_queryset(self):
-#         user = self.request.user
-#         return Attendance.objects.filter(email=user.email).order_by("-date", "-clock_in")
+
+# ✅ Fetch Profile (Admin / Student)
+class ProfileView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        if user.is_superuser or user.is_staff:
+            serializer = AdminProfileSerializer(user)
+            role = "admin"
+        else:
+            student_profile = getattr(user, "profile", None)
+            if not student_profile:
+                return Response({"error": "Profile not found"}, status=404)
+            serializer = StudentFullProfileSerializer(student_profile)
+            role = "student"
+        return Response({"role": role, "data": serializer.data}, status=200)
+
+
+# ✅ Update Profile (Student: name, email, phone — Admin: name, email)
+class UpdateProfileView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def put(self, request):
+        user = request.user
+
+        # If admin
+        if user.is_superuser or user.is_staff:
+            user.username = request.data.get("username", user.username)
+            user.first_name = request.data.get("first_name", user.first_name)
+            user.last_name = request.data.get("last_name", user.last_name)
+            user.email = request.data.get("email", user.email)
+            user.save()
+            return Response({"message": "Admin profile updated successfully."}, status=200)
+
+        # If student
+        profile = getattr(user, "profile", None)
+        if not profile:
+            return Response({"error": "Profile not found"}, status=404)
+
+        serializer = UpdateProfileSerializer(profile, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response({"message": "Student profile updated successfully."}, status=200)
+        return Response(serializer.errors, status=400)
+
+
+# ✅ Change Password
+class ChangePasswordView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        serializer = ChangePasswordSerializer(data=request.data)
+        if serializer.is_valid():
+            user = request.user
+            old_password = serializer.validated_data["old_password"]
+            new_password = serializer.validated_data["new_password"]
+
+            if not user.check_password(old_password):
+                return Response({"error": "Old password is incorrect"}, status=400)
+
+            user.set_password(new_password)
+            user.save()
+            return Response({"message": "Password changed successfully!"}, status=200)
+        return Response(serializer.errors, status=400)

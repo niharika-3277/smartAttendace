@@ -306,6 +306,100 @@ class AttendanceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Attendance
         fields = "__all__"
+
+
+# backend/Admin/serializers.py
+
+
+
+
+# ✅ Profile Serializer for Admin
+class AdminProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'first_name', 'last_name']
+
+
+# ✅ Profile Serializer for Student
+class StudentFullProfileSerializer(serializers.ModelSerializer):
+    name = serializers.CharField(source="user.username")
+    email = serializers.EmailField(source="user.email")
+
+    class Meta:
+        model = StudentProfile
+        fields = [
+            'id', 'name', 'email', 'student_id', 'phone_no',
+            'course', 'joining_date', 'ending_date'
+        ]
+
+
+# ✅ Profile Update Serializer (Role-based editable)
+class UpdateProfileSerializer(serializers.Serializer):
+    username = serializers.CharField(required=False)
+    email = serializers.EmailField(required=False)
+    phone_no = serializers.CharField(required=False)
+
+    def update(self, instance, validated_data):
+        user = instance.user
+
+        # For students
+        user.username = validated_data.get("username", user.username)
+        user.email = validated_data.get("email", user.email)
+        instance.phone_no = validated_data.get("phone_no", instance.phone_no)
+
+        user.save()
+        instance.save()
+        return instance
+
+
+# ✅ Change Password Serializer
+class ChangePasswordSerializer(serializers.Serializer):
+    old_password = serializers.CharField(write_only=True)
+    new_password = serializers.CharField(write_only=True)
+
+class ChangePasswordSerializer(serializers.Serializer):
+    old_password = serializers.CharField(write_only=True)
+    new_password = serializers.CharField(write_only=True)
+
+    def validate_new_password(self, value):
+        """
+        Validate password strength
+        """
+        password = value
+        
+
+        if len(password) < 8:
+            raise serializers.ValidationError("new Password must be at least 8 characters long.")
+        if not re.search(r'[A-Z]', password):
+            raise serializers.ValidationError("new Password must contain at least one uppercase letter.")
+        if not re.search(r'[a-z]', password):
+            raise serializers.ValidationError("new Password must contain at least one lowercase letter.")
+        if not re.search(r'\d', password):
+            raise serializers.ValidationError("new Password must contain at least one number.")
+        if not re.search(r'[@$!%*?&]', password):
+            raise serializers.ValidationError("new Password must contain at least one special character (@, $, !, %, *, ?, &).")
+
+        return value
+    
+    def validate(self, data):
+        if data['old_password'] == data['new_password']:
+            raise serializers.ValidationError("New password must be different from the old password.")
+        return data
+    def update(self, instance, validated_data):
+        user = instance.user
+        old_password = validated_data.get("old_password")
+        new_password = validated_data.get("new_password")
+
+        if not user.check_password(old_password):
+            raise serializers.ValidationError({"old_password": "Old password is incorrect."})
+
+        user.set_password(new_password)
+        user.save()
+        return instance
+    
+
+
+
     
 # class AddStudentSerializer(serializers.ModelSerializer):
 #     confirm_password = serializers.CharField(write_only=True)
