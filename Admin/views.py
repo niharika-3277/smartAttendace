@@ -737,8 +737,8 @@ class CurrentStudentProfile(APIView):
 #         })
 
 
-ALLOWED_LAT = 17.0195457
-ALLOWED_LON = 82.2440585
+ALLOWED_LAT = 17.4079
+ALLOWED_LON = 78.5963
 ALLOWED_RADIUS = 3000  # meters
 
 def calculate_distance(lat1, lon1, lat2, lon2):
