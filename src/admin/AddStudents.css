@@ -1,0 +1,421 @@
+/* Remove native calendar icon from date inputs */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+
+.date-box {
+  position: relative;
+}
+
+.calendar-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #555;
+  cursor: pointer;
+  font-size: 18px;
+  transition: color 0.2s ease;
+}
+
+.calendar-icon:hover {
+  color: #36454F; /* blue when hovered */
+}
+
+.date-box input[type="date"] {
+  padding-right: 35px; /* space for icon */
+}
+
+
+/* =================== Page Centering =================== */
+.addstudents-page {
+  background: #36454F;
+  /* Deep Charcoal Grey background */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  font-family: 'Arial', sans-serif;
+  box-sizing: border-box;
+}
+
+/* =================== Main Card =================== */
+.addstudents-card {
+  background: #FFFFFF;
+  margin-top: 150px;
+  color: #36454F;
+  width: 100%;
+  max-width: 1500px;
+  /* ⬆️ increased from 1000px */
+  padding: 60px;
+  /* ⬆️ more spacious inside */
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(54, 69, 79, 0.7);
+  transition: none;
+  box-sizing: border-box;
+  overflow-x: auto;
+  /* horizontal scroll on small screens */
+}
+
+/* =================== Title =================== */
+.addstudents-title {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem !important; /* bigger + override bootstrap */
+  margin-bottom: 30px;
+  color: #36454F;
+  text-align: center;
+}
+
+
+
+/* =================== Buttons =================== */
+.btn-primary,
+.btn-secondary {
+  outline: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+  border-radius: 10px;
+  cursor: pointer;
+  max-width: 200px;
+  
+}
+.btn-primary {
+  background-color: #36454F !important;
+  color: white !important;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+.btn-secondary {
+  background-color: #AAAAAA !important;
+  color: white !important;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+
+
+/* =================== Table Styling =================== */
+.students-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(54, 69, 79, 0.3);
+  table-layout: fixed;
+}
+
+.students-table thead {
+  background-color: #36454F;
+  color: white;
+}
+
+.students-table th,
+.students-table td {
+  padding: 12px 15px;
+  text-align: left;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+
+/* Even/Odd Rows */
+.students-table tbody tr:nth-child(even) {
+  background-color: #f3f3f3 !important;
+}
+
+.students-table tbody tr:nth-child(odd) {
+  background-color: #ffffff !important;
+}
+
+/* Keep row color on hover/focus/active */
+.students-table tbody tr:hover,
+.students-table tbody tr:focus,
+.students-table tbody tr:active {
+  background-color: inherit !important;
+}
+
+/* =================== Action Buttons =================== */
+.table-action-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.table-action-buttons .btn {
+  padding: 6px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* =================== Floating Inputs =================== */
+.floating-input-box {
+  position: relative;
+  margin: 20px 0;
+}
+
+.floating-input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 2px solid #36454F;
+  border-radius: 10px;
+  font-size: 16px;
+  background: transparent;
+  color: #36454F;
+  outline: none !important;
+  transition: none !important;
+}
+
+.floating-input:focus {
+  border-color: #36454F !important;
+  box-shadow: none !important;
+}
+
+.floating-input-box label {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  color: #36454F;
+  background: #FFFFFF;
+  font-size: 16px;
+  padding: 0 5px;
+  pointer-events: none;
+  transition: none !important;
+}
+
+.floating-input:focus+label,
+.floating-input-box label.filled {
+  top: -10px;
+  left: 10px;
+  font-size: 13px;
+  color: #36454F;
+  font-weight: 500;
+}
+
+/* =================== Modal =================== */
+.modal-content {
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.modal-header,
+.modal-footer {
+  border: none;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 10px;
+}
+
+/* =================== Responsive =================== */
+
+/* Tablet / Small Laptop (≤1024px) */
+@media (max-width: 1024px) {
+  .addstudents-card {
+    padding: 30px;
+    max-width: 1000px
+  }
+
+  .addstudents-title {
+    font-size: 1.8rem;
+  }
+
+  .students-table th,
+  .students-table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  .table-action-buttons .btn {
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+}
+
+/* Tablet / Large Mobile (≤768px) */
+@media (max-width: 768px) {
+  .addstudents-card {
+    padding: 25px;
+    max-width: 700px;
+  }
+
+  .addstudents-title {
+    font-size: 1.6rem;
+  }
+
+  .students-table th,
+  .students-table td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    font-size: 13px;
+    padding: 7px 14px;
+  }
+
+  .table-action-buttons .btn {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .students-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Mobile / Small Devices (≤480px) */
+@media (max-width: 480px) {
+  .addstudents-card {
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  .addstudents-title {
+    font-size: 2.0rem !important;
+    margin-bottom: 20px;
+  }
+
+  .students-table th,
+  .students-table td {
+    padding: 6px;
+    font-size: 12px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  .btn-primary{
+    max-width: 140px;
+  }
+  .arrow{
+    size: 0px !important;
+  }
+  .table-action-buttons {
+    gap: 3px;
+  }
+
+  .table-action-buttons .btn {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+
+  .students-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+.admin-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1c1c1c;
+  color: white;
+  padding: 10px 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-btn {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.logout {
+  color: #ff5252;
+}
+
+/* --- HAMBURGER --- */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  color: white;
+}
+
+/* --- MOBILE VIEW --- */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+    color: #36454F;
+  }
+
+  /* Hide right side menu by default */
+/* 🔒 Hide menu by default (force override Bootstrap) */
+  .nav-right {
+    display: none !important;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 25px;
+    background-color: white;
+    color: black;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+  }
+
+  /* Show only when menuOpen is true */
+  .nav-right.open {
+    display: flex !important;
+  }
+
+  /* Keep title + hamburger in one line */
+  .admin-navbar {
+    flex-direction: row;
+  }
+
+  .nav-logo img {
+    width: 50px;
+    height: 35px;
+  }
+}
+
+/* --- TABLET & DESKTOP --- */
+@media (min-width: 769px) {
+  .nav-right {
+    display: flex;
+  }
+}

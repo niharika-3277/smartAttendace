@@ -1,0 +1,209 @@
+/* Page Centering */
+.login-page {
+  background: #36454F; /* Deep Charcoal Grey background */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* for mobile spacing */
+  box-sizing: border-box;
+}
+
+/* Card */
+.login-card {
+  background: #FFFFFF;
+  color: #36454F; 
+  width: 100%;
+  max-width: 500px; /* desktop max width */
+  padding: 60px; 
+  border-radius: 20px; 
+  box-shadow: 0 8px 30px rgba(54, 69, 79, 0.7);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(54, 69, 79, 0.8);
+}
+
+/* Title */
+.login-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #36454F;
+}
+
+/* Floating Inputs */
+.floating-input-box {
+  position: relative;
+  margin: 25px 0;
+}
+
+.floating-input-box .icon {
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  color: #36454F;
+  z-index: 3;
+}
+
+.floating-input {
+  width: 100%;
+  padding: 14px 35px 14px 65px;
+  border: 2px solid #36454F;
+  border-radius: 10px;
+  font-size: 16px;
+  background: transparent;
+  color: #36454F;
+  outline: none;
+  transition: 0.3s;
+}
+
+.floating-input:focus {
+  border-color: #003366; 
+}
+
+.floating-input-box label {
+  position: absolute;
+  top: 13px;
+  left: 65px;
+  color: #36454F;
+  background: #FFFFFF;
+  font-size: 16px;
+  padding: 0 5px;
+  padding-left: 20px;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.floating-input:focus + label,
+.floating-input-box label.filled {
+  top: -10px;
+  left: 30px;
+  font-size: 13px;
+  color: #003366; 
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #36454F; 
+  color: white;
+  border: none;
+  padding: 12px 0;
+  width: 100%;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #003366; 
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #36454F;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* OTP Inputs */
+.otp-container {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.otp-container input {
+  width: 40px;
+  height: 50px;
+  text-align: center;
+  font-size: 18px;
+  border: 2px solid #36454F;
+  border-radius: 8px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.otp-container input:focus {
+  border-color: #003366;
+  box-shadow: 0 0 5px rgba(0, 51, 102, 0.5);
+}
+
+/* Error Message */
+.error-message {
+  color: red;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+
+/* Tablets (up to 768px) */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 40px;
+  }
+  .login-title {
+    font-size: 2rem;
+  }
+  .floating-input {
+    font-size: 15px;
+    padding: 12px 30px 12px 50px;
+  }
+  .floating-input-box label {
+    font-size: 14px;
+    left: 50px;
+  }
+  .floating-input:focus + label,
+  .floating-input-box label.filled {
+    left: 20px;
+  }
+  .otp-container input {
+    width: 35px;
+    height: 45px;
+    font-size: 16px;
+  }
+}
+
+/* Mobile (up to 480px) */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+    border-radius: 15px;
+  }
+  .login-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+  .floating-input {
+    font-size: 14px;
+    padding: 10px 25px 10px 45px;
+  }
+  .floating-input-box label {
+    font-size: 13px;
+    left: 45px;
+  }
+  .floating-input:focus + label,
+  .floating-input-box label.filled {
+    left: 15px;
+  }
+  .otp-container input {
+    width: 30px;
+    height: 40px;
+    font-size: 14px;
+  }
+  .btn-primary {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+  .btn-link h6 {
+    font-size: 12px;
+  }
+}

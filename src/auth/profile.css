@@ -1,0 +1,201 @@
+.profile-page {
+  background: #36454F; /* charcoal */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+.profile-card {
+  background: #fff;
+  color: #36454F;
+  margin-top: 150px;
+  padding: 60px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(54, 69, 79, 0.7);
+  width: 100%;
+  max-width: 700px;
+  transition: 0.3s;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.profile-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  color: #36454F;
+margin-left: 100px;
+}
+
+.back-icon {
+  cursor: pointer;
+  color: #36454F;
+  transition: color 0.2s ease;
+}
+.back-icon:hover {
+  color: #000;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.profile-row label {
+  font-weight: bold;
+  color: #36454F;
+}
+
+.profile-row span {
+  color: #555;
+}
+
+.profile-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.btn-primary {
+  background-color: #36454F !important;
+  color: white !important;
+  border-radius: 10px;
+  padding: 10px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary:hover {
+  background-color: #2f3c47 !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .profile-card {
+    padding: 30px;
+    margin-top: 100px;
+  }
+  .profile-title {
+    font-size: 2rem;
+  }
+}
+
+
+
+
+/* Modal styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 20, 20, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.modal-content input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.modal-content button {
+  margin-top: 10px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+/* Floating label box */
+.floating-input-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.floating-input-box input {
+  width: 100%;
+  padding: 12px 10px;
+  border: 1.5px solid #aaa;
+  border-radius: 8px;
+  background: none;
+  outline: none;
+  font-size: 16px;
+  color: #222;
+  transition: all 0.2s ease;
+}
+
+.floating-input-box input:focus {
+  border-color: #36454F;
+}
+
+.floating-input-box label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #888;
+  font-size: 15px;
+  background: white;
+  padding: 0 5px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.floating-input-box input:focus + label,
+.floating-input-box .filled {
+  top: -9px;
+  font-size: 13px;
+  color: #36454F;
+}
+
+/* Optional: style modal input spacing */
+.modal-content form {
+  margin-top: 10px;
+}

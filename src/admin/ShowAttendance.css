@@ -1,0 +1,214 @@
+
+/* Navbar */
+.admin-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: #ffffff;
+  color: #36454F;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+/* Logo / Title on Navbar */
+.nav-logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #36454F;
+  margin: 0;
+}
+
+/* Right section (buttons) */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Buttons in Navbar */
+.nav-btn {
+  background: transparent;
+  border: 2px solid #36454F;
+  color: #36454F;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover effects */
+.nav-btn:hover {
+  background: #36454F;
+  color: #ffffff;
+}
+
+/* Logout button */
+.logout {
+  border-color: #c0392b;
+  color: #c0392b;
+}
+.logout:hover {
+  background: #c0392b;
+  color: #ffffff;
+}
+
+/* Page Centering */
+.addstudents-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Card */
+.addstudents-card {
+  background: #FFFFFF;
+  color: #36454F;
+  
+  width: 100%;
+  max-width: 1500px; /* ⬆️ increased from 1000px */
+  padding: 60px; /* ⬆️ more spacious inside */
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(54, 69, 79, 0.7);
+  box-sizing: border-box;
+  overflow-x: auto; /* allows horizontal scroll on small screens */
+}
+
+/* Title */
+.addstudents-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #36454F;
+  text-align: center;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+  outline: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+.btn-primary {
+  background-color: #36454F !important;
+  color: white !important;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background-color: #AAAAAA !important;
+  color: white !important;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Table Styling */
+.students-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(54, 69, 79, 0.3);
+  table-layout: fixed; /* helps with small screens */
+}
+
+.students-table thead {
+  background-color: #36454F;
+  color: white;
+}
+
+.students-table th,
+.students-table td {
+  padding: 12px 15px;
+  text-align: left;
+  vertical-align: middle;
+  word-wrap: break-word;
+  font-size: 16px;
+}
+
+/* Even/Odd Rows */
+.students-table tbody tr:nth-child(even) {
+  background-color: #f3f3f3 !important;
+}
+.students-table tbody tr:nth-child(odd) {
+  background-color: #ffffff !important;
+}
+
+/* Keep row colors unchanged on hover/focus/active */
+.students-table tbody tr:hover,
+.students-table tbody tr:focus,
+.students-table tbody tr:active {
+  background-color: inherit !important;
+}
+
+/* Back Button */
+.back-btn {
+  background-color: white;
+  color: #36454F;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  margin-bottom: 15px;
+}
+
+/* ================= Responsive ================= */
+
+/* Tablet / Small Laptop (≤1024px) */
+@media (max-width: 1024px) {
+  .addstudents-card { padding: 30px; max-width: 1000px; }
+  .addstudents-title { font-size: 1.8rem; }
+  .students-table th, .students-table td { font-size: 14px; padding: 10px; }
+  .back-btn { padding: 8px 16px; font-size: 14px; }
+  .btn-primary, .btn-secondary { font-size: 14px; padding: 8px 16px; }
+}
+
+/* Tablet / Large Mobile (≤768px) */
+@media (max-width: 768px) {
+  .addstudents-card { padding: 25px; max-width: 700px; }
+  .addstudents-title { font-size: 1.6rem; }
+  .students-table th, .students-table td { font-size: 13px; padding: 8px; }
+  .back-btn { padding: 7px 14px; font-size: 13px; }
+  .btn-primary, .btn-secondary { font-size: 13px; padding: 7px 14px; }
+  .students-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .students-table tbody tr { display: table-row; }
+}
+
+/* Mobile / Small Mobile (≤480px) */
+@media (max-width: 480px) {
+  .addstudents-card { padding: 20px; max-width: 100%; }
+  .addstudents-title { font-size: 1.4rem !important; margin-bottom: 20px; }
+  .students-table th, .students-table td { font-size: 12px; padding: 6px; }
+  .back-btn { padding: 5px 10px; font-size: 12px; }
+  .btn-primary, .btn-secondary { font-size: 14px !important;  padding: 0px 0px;width: 140px !important; }
+  .students-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .students-table th, .students-table td { display: table-cell; }
+}
+
+

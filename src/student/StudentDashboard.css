@@ -1,0 +1,129 @@
+/* =================== Whole Page =================== */
+.student-dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #36454F; /* same as login background */
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+/* =================== Title =================== */
+.student-title {
+  font-size: 2.3rem;
+  margin-bottom: 60px;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* =================== Links Container =================== */
+.student-links {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* =================== Each Card =================== */
+.student-card {
+  background: #ffffff;
+  color: #36454F;
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border: none;
+}
+
+/* Hover effect */
+.student-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+/* =================== Icon Style =================== */
+.student-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+  color: #36454F;
+}
+
+/* =================== Card Text =================== */
+.student-card span {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* =================== Responsive =================== */
+
+/* Tablet / Small Laptops (≤1024px) */
+@media (max-width: 1024px) {
+  .student-title {
+    font-size: 2rem;
+    margin-bottom: 50px;
+  }
+  .student-card {
+    width: 180px;
+    height: 180px;
+  }
+  .student-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+  }
+  .student-card span {
+    font-size: 1rem;
+  }
+}
+
+/* Tablet / Large Mobile (≤768px) */
+@media (max-width: 768px) {
+  .student-links {
+    flex-direction: column;
+    gap: 25px;
+  }
+  .student-card {
+    width: 70%;
+    height: 160px;
+  }
+  .student-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+  }
+  .student-card span {
+    font-size: 0.95rem;
+  }
+  .student-title {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+  }
+}
+
+/* Mobile / Small Devices (≤480px) */
+@media (max-width: 480px) {
+  .student-card {
+    width: 90%;
+    height: 140px;
+  }
+  .student-icon {
+    font-size: 35px;
+    margin-bottom: 8px;
+  }
+  .student-card span {
+    font-size: 0.9rem;
+  }
+  .student-title {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+  }
+}
